@@ -8,7 +8,7 @@
 
 ## Recipes inventory (facts)
 
-```
+```text
 recipes/subrecipes/webapp-app-creation.yaml
 recipes/subrecipes/webapp-memory_banker.yaml
 recipes/subrecipes/webapp-role-architect.yaml
