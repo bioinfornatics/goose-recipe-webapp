@@ -19,5 +19,5 @@ Branch: `feature/memory-bank-index`
 - G-I Gate: Implementation Checkpoint — status: **DONE**
 
 ## Verify
-- V1 (webapp-role-qa, P1) — Verification pass — status: **DONE** (manual; QA recipe runner was unavailable earlier)
+- V1 (webapp-role-qa, P1) — Verification pass — status: **DONE** (manual)
 - G-V Gate: Verification Complete — status: **DONE**
