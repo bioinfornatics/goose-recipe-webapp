@@ -1,13 +1,13 @@
-# Memory Bank Map
+# Map
 
-Last updated: 2026-01-30T14:28:31+01:00
+## Documentation index
+- Draft README (working copy): **`docs/memory-archive/README.draft.md`**
+- Memory bank:
+  - `docs/memory-bank/brief.md` — goals + success criteria
+  - `docs/memory-bank/product.md` — user journeys + boundaries
+  - `docs/memory-bank/context.md` — current focus + next steps
+  - `docs/memory-bank/map.md` — this file
 
-## Recipes (authoritative)
-- Orchestrator: `recipes/webapp-factory-orchestrator.yaml`
-- Subagents: `recipes/subrecipes/webapp-*.yaml`
-
-## Memory Bank docs (derived)
-- `docs/memory-bank/context.md` — repo purpose + boundaries
-- `docs/memory-bank/architecture.md` — orchestrator responsibilities + phases/gates + subagents
-- `docs/memory-bank/map.md` — pointers
-- `docs/memory-bank/tech.md` — commands/paths
+## Recipes
+- Orchestrator session recipe: `recipes/webapp-factory-orchestrator.yaml`
+- Subrecipes: `recipes/subrecipes/*.yaml`
