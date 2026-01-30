@@ -1,11 +1,11 @@
 # Memory Bank Map
 
-Last updated: 2026-01-30 15:06:00
+Last updated: 2026-01-30 15:19:00
 
 ## Start here
+- **README:** `README.md`
 - **Index (this file):** `docs/memory-bank/map.md`
-- **README (draft; publish-ready):** `docs/memory-archive/README.draft.md`
-  - Publication rule: do not create/modify repo-root `README.md` until explicitly approved; promote draft → root README as a separate, reviewed change.
+- **Current focus:** `docs/memory-bank/context.md`
 
 ## Recipes (authoritative)
 - Orchestrator (session recipe): `recipes/webapp-factory-orchestrator.yaml`
@@ -17,6 +17,8 @@ Last updated: 2026-01-30 15:06:00
 - `docs/memory-bank/context.md` — current focus + plan + remaining decisions (replaced, not appended)
 - `docs/memory-bank/architecture.md` — grounded facts from recipes + role index
 - `docs/memory-bank/tech.md` — commands, repo layout, tooling notes
+- (Optional) `docs/memory-bank/board.md`, `docs/memory-bank/tasks.md`
 
 ## Memory archive (lazy-loaded; deep references)
-- `docs/memory-archive/README.draft.md` — candidate repo-root README content
+- `docs/memory-archive/README.draft.md` — historical source for the published repo README
+- Other deep references in `docs/memory-archive/`
