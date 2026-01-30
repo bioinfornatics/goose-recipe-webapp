@@ -1,14 +1,20 @@
 # Context
 
-## Current focus
-- Establish documentation and memory-bank baselines for the Goose recipe webapp repo.
-- Ensure the repo clearly explains how to run the orchestrator recipe and how delegation works.
+Last updated: 2026-01-30 14:41:00
 
-## Next steps
-- Review `docs/memory-archive/README.draft.md` for accuracy against upstream Goose documentation.
-- If approved, decide whether/when to promote draft content into the repo-root `README.md` (explicit instruction required).
-- Expand subrecipes or examples as needed for additional roles/phases.
+## Purpose (facts)
+This repository defines a "webapp factory" workflow as Goose recipes. The orchestrator recipe (`recipes/webapp-factory-orchestrator.yaml`) coordinates specialized subagent recipes under `recipes/subrecipes/`.
 
-## Open questions
-- Which exact Goose Desktop version and recipe import mechanism is preferred for contributors (workspace vs copy-in)?
-- Should the orchestrator enforce a standardized PRD template location (e.g., `PRD.md`) for all sessions?
+## In-scope (facts)
+- Maintaining the orchestrator + subrecipe YAMLs
+- Maintaining the repo-tracked Memory Bank under `docs/memory-bank/` as a derived index of the recipes
+
+## Out-of-scope (facts)
+- Implementing any generated web application runtime
+
+## Current state (facts)
+- Orchestrator enforces an RPI workflow (research → plan → implement → iterate) with explicit gate tasks intended to be enforced via Beads dependencies.
+- Orchestrator output scope is limited to Memory Bank docs: `docs/memory-bank/{brief,product,context,architecture,tech,map}.md` (optional `{board,tasks}.md`).
+
+## Noted recipe formatting issues (facts)
+- `recipes/subrecipes/webapp-role-cloud_engineer.yaml` and `recipes/subrecipes/webapp-role-qa.yaml` contain indentation that is not valid YAML for their current structure (they may fail strict YAML parsers).

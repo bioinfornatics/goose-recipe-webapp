@@ -1,10 +1,14 @@
 # Tech
 
-## Repo type
+## Repo type (facts)
+- Documentation + Goose recipe YAMLs (not an application runtime).
 
-- Documentation + Goose recipe YAMLs (no runtime app).
+## Key paths
+- Orchestrator: `recipes/webapp-factory-orchestrator.yaml`
+- Subrecipes: `recipes/subrecipes/webapp-*.yaml`
+- Memory Bank: `docs/memory-bank/`
 
 ## Useful commands
-
-- List recipes: find recipes -type f -maxdepth 5
-- View orchestrator: sed -n '1,200p' recipes/webapp-factory-orchestrator.yaml
+- List recipes: `find recipes -maxdepth 5 -type f`
+- View orchestrator: `sed -n '1,220p' recipes/webapp-factory-orchestrator.yaml`
+- View a subrecipe: `sed -n '1,220p' recipes/subrecipes/webapp-role-architect.yaml`
