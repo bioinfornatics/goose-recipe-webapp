@@ -1,11 +1,37 @@
 # Context
 
-Last updated: 2026-01-30 14:56:00
+Last updated: 2026-01-30 15:06:00
 
-## Next steps
+## Current focus (plan)
+Plan README publication and acceptance criteria while keeping the Memory Bank as the retrieval-first index.
 
-1) Fix YAML parse errors by correcting indentation (no semantic changes) in:
-   - `recipes/subrecipes/webapp-role-cloud_engineer.yaml` (`parameters:` list + `default: |` blocks)
-   - `recipes/subrecipes/webapp-role-qa.yaml` (`extensions:` list indentation + `available_tools` list nesting)
-2) Verify YAML validity for all recipes (see `docs/memory-bank/tech.md`).
-3) Once YAML is valid, regenerate/re-index Memory Bank content that depends on loading these subrecipes.
+## What is true now
+- Memory Bank core files exist: `docs/memory-bank/{brief,product,context,architecture,tech,map}.md`.
+- A README draft exists at `docs/memory-archive/README.draft.md` and is intended to be promoted to repo-root `README.md` only after explicit approval.
+- `docs/memory-bank/map.md` must be the entrypoint and must link to the README draft and key recipes.
+- `docs/memory-bank/tasks.md` is not present in this repo currently; this slice does **not** create it (deliverable restriction).
+
+## Plan (phases, status, acceptance checks)
+- **Research (done)**
+  - Reviewed Memory Bank docs + README draft + orchestrator/subrecipe inventory.
+  - Acceptance check: all referenced paths exist and are readable.
+
+- **Plan (done / this change)**
+  - Update Memory Bank (brief/product/context/map) to encode: publication rule, user journeys, and index questions.
+  - Update README draft to be publish-ready and accurate against recipe YAML headers.
+  - Acceptance checks:
+    - README draft includes a publication checklist + accurate recipe inventory
+    - map.md links to README draft + orchestrator + subrecipes
+    - no repo-root README changes
+
+- **Implement (remaining; requires approval)**
+  - Copy/trim `docs/memory-archive/README.draft.md` → repo-root `README.md` (only after explicit approval).
+  - Update map.md pointer to highlight the published README and keep draft as historical reference.
+  - Acceptance checks:
+    - root README exists and matches approved draft
+    - Memory Bank map points to the published README
+
+## Remaining decisions / follow-ups
+- Approve whether to promote the README draft into repo-root `README.md` now or keep iterating on the draft.
+- Decide whether to add `docs/memory-bank/tasks.md`/`board.md` as the lightweight gate tracker (allowed by orchestrator, but not created in this slice).
+- (Separate slice) Fix YAML indentation issues noted in `docs/memory-bank/architecture.md` for strict parsers (QA + Cloud Engineer subrecipes).
