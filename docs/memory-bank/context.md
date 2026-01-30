@@ -1,20 +1,11 @@
 # Context
 
-Last updated: 2026-01-30 14:41:00
+Last updated: 2026-01-30 14:56:00
 
-## Purpose (facts)
-This repository defines a "webapp factory" workflow as Goose recipes. The orchestrator recipe (`recipes/webapp-factory-orchestrator.yaml`) coordinates specialized subagent recipes under `recipes/subrecipes/`.
+## Next steps
 
-## In-scope (facts)
-- Maintaining the orchestrator + subrecipe YAMLs
-- Maintaining the repo-tracked Memory Bank under `docs/memory-bank/` as a derived index of the recipes
-
-## Out-of-scope (facts)
-- Implementing any generated web application runtime
-
-## Current state (facts)
-- Orchestrator enforces an RPI workflow (research → plan → implement → iterate) with explicit gate tasks intended to be enforced via Beads dependencies.
-- Orchestrator output scope is limited to Memory Bank docs: `docs/memory-bank/{brief,product,context,architecture,tech,map}.md` (optional `{board,tasks}.md`).
-
-## Noted recipe formatting issues (facts)
-- `recipes/subrecipes/webapp-role-cloud_engineer.yaml` and `recipes/subrecipes/webapp-role-qa.yaml` contain indentation that is not valid YAML for their current structure (they may fail strict YAML parsers).
+1) Fix YAML parse errors by correcting indentation (no semantic changes) in:
+   - `recipes/subrecipes/webapp-role-cloud_engineer.yaml` (`parameters:` list + `default: |` blocks)
+   - `recipes/subrecipes/webapp-role-qa.yaml` (`extensions:` list indentation + `available_tools` list nesting)
+2) Verify YAML validity for all recipes (see `docs/memory-bank/tech.md`).
+3) Once YAML is valid, regenerate/re-index Memory Bank content that depends on loading these subrecipes.
