@@ -1,15 +1,13 @@
 # Context
 
-Last updated: 2026-01-30T14:23:40+01:00
-
-2026-01-30T14:23:40+01:00
+Last updated: 2026-01-30T14:27:22+01:00
 
 ## Purpose
-This repository defines a webapp-factory workflow as Goose recipes. The orchestrator recipe (`recipes/webapp-factory-orchestrator.yaml`) coordinates specialized subagent recipes under `recipes/subrecipes/`.
+This repository defines a “webapp factory” workflow as Goose recipes. The orchestrator recipe (`recipes/webapp-factory-orchestrator.yaml`) coordinates specialized subagent recipes under `recipes/subrecipes/`.
 
 ## In-scope
-- Editing/adding recipe YAMLs (orchestrator + subagents)
-- Keeping this Memory Bank aligned with the recipes
+- Maintaining recipe YAMLs (orchestrator + subrecipes)
+- Maintaining this Memory Bank as a derived index of those recipes
 
 ## Out-of-scope
-- Implementing the generated web application itself (the factory produces it elsewhere)
+- Implementing the generated web application runtime itself
