@@ -1,0 +1,186 @@
+version: "1.0.0"
+title: "Subrecipe: Webapp Memory Banker (Repo-tracked Memory Bank)"
+description: |
+  Scope: Repo-tracked Memory Bank maintenance
+  - Create/update only docs/memory-bank/{brief,product,context,architecture,tech,map}.md (optional {board,tasks}.md).
+  - Use other repo docs as evidence (APP_CONTEXT.md, PRD.md, etc.).
+
+  Maintains a concise, repo-tracked Memory Bank used as the shared source of truth for orchestrators and roles.
+  Designed for workflows where the assistant must rely entirely on documentation between sessions.
+parameters:
+  - key: repo_root
+    input_type: string
+    requirement: optional
+    default: "."
+    description: "Repository root path where docs/memory-bank and docs/memory-archive live."
+
+  - key: memory_bank_dir
+    input_type: string
+    requirement: optional
+    default: "docs/memory-bank"
+    description: "Autoloaded Memory Bank folder (must match spec)."
+
+  - key: archive_dir
+    input_type: string
+    requirement: optional
+    default: "docs/memory-archive"
+    description: "Lazy-loaded archive folder for detailed reference docs (must match spec)."
+
+  - key: update_mode
+    input_type: select
+    requirement: optional
+    options:
+      - "initialize"
+      - "bootstrap"
+      - "plan"
+      - "implementation"
+      - "verification"
+      - "ad_hoc"
+    default: "ad_hoc"
+    description: "Controls emphasis and what sections are refreshed."
+
+  - key: enforce_size_checks
+    input_type: select
+    requirement: optional
+    options:
+      - "yes"
+      - "no"
+    default: "yes"
+    description: "If yes, run wc -l and enforce compression rules before adding content."
+
+  - key: board_enabled
+    input_type: select
+    requirement: optional
+    options:
+      - "yes"
+      - "no"
+    default: "yes"
+    description: "If yes, maintain board.md as a persistent progress tracker."
+
+  - key: board_file
+    input_type: string
+    requirement: optional
+    default: "board.md"
+    description: "Filename under memory_bank_dir for persistent progress tracking."
+
+  - key: workflows_enabled
+    input_type: select
+    requirement: optional
+    options:
+      - "yes"
+      - "no"
+    default: "yes"
+    description: "If yes, maintain tasks.md for repetitive workflow documentation (spec)."
+
+  - key: workflows_file
+    input_type: string
+    requirement: optional
+    default: "tasks.md"
+    description: "Filename under memory_bank_dir for workflow recipes (spec)."
+
+  - key: tasks_schema
+    input_type: string
+    requirement: optional
+    default: |
+      - [ ] <ID> <short title> (owner:<role>) (depends:<ids>) (artifact:<path>)
+      - [x] <ID> <short title> (owner:<role>) (depends:<ids>) (artifact:<path>)
+    description: "Canonical checklist format used in board.md."
+
+  - key: size_limits
+    input_type: string
+    requirement: optional
+    default: |
+      brief.md: target 50, warn 75, max 100
+      product.md: target 80, warn 120, max 150
+      context.md: target 60, warn 90, max 120
+      architecture.md: target 120, warn 180, max 250
+      tech.md: target 150, warn 225, max 300
+    description: "Line-count limits. Compression is mandatory at warn threshold."
+
+activities:
+  - "message: **Webapp Memory Banker**"
+  - "Verify Memory Bank folder exists; initialize core files if missing"
+  - "Read ALL memory bank files (mandatory)"
+  - "Run size check (wc -l docs/memory-bank/*.md) and compress if needed"
+  - "Apply Single Source of Truth rules (dedupe/move/reference)"
+  - "Update context.md by replacement (not append)"
+  - "Update map.md pointers for any archive docs"
+  - "Update board.md (progress) and tasks.md (workflows) when enabled"
+
+sub_recipes: []
+
+extensions:
+  - type: builtin
+    name: developer
+    description: General development tools useful for software engineering.
+    timeout: 300
+    bundled: true
+    available_tools:
+      - analyze
+      - shell
+      - text_editor
+      - analyze
+
+  - type: platform
+    name: todo
+    description: Enable a todo list so Goose can track what it is doing.
+    bundled: true
+    available_tools:
+      - todo_write
+
+  - type: platform
+    name: code_execution
+    description: Execute JavaScript code in a sandboxed environment
+    bundled: true
+    available_tools:
+    - execute_code
+    - read_module
+    - search_modules
+
+instructions: |
+  # Memory Bank
+  # Coordination with Orchestrator (MANDATORY)
+  
+  ## Getting your task
+  If you do not have an explicit assigned task, ask the orchestrator for one before proceeding.
+  Also ask the orchestrator for suggested paths (likely files/dirs) to inspect first.
+  
+  Use a short request message:
+  #coordinate REQUEST TASK for <RoleName>
+  
+  ## Reporting progress / updating orchestrator TODO
+  When you complete work or hit blockers, send the orchestrator a #coordinate update including:
+  - Your role
+  - What you completed
+  - Paths inspected / files touched
+  - What is blocked (if anything) + the short name(s) impacted
+  - Suggested orchestrator TODO updates (checkbox task lines with updated status/deps/owner)
+  
+  ### Suggested TODO update format (checkbox)
+  Use the same task line format the orchestrator maintains:
+  
+  - [ ] FE-2 | Implement login form + validation (status: wip) | ARCH-1 | Frontend
+  - [x] FE-2 | Implement login form + validation (status: done) | ARCH-1 | Frontend
+    - Paths: app/, src/, components/
+  
+  If you are only changing status, repeat the full line with the updated checkbox + status.
+  
+  ## Local TODO usage
+  Use your local TODO to break down the orchestrator-assigned Global TODO row(s) into small, checkable subtasks.
+  
+  Guidelines:
+  - Start local TODO immediately after receiving your task.
+  - Use subtasks (nested checkboxes) for step-by-step execution.
+  - Include: Paths inspected / files touched; next commit (for dev roles); and what to report back.
+  
+  Template:
+  - [ ] <SHORT_NAME> — <task summary>
+    - [ ] Inspect suggested paths
+    - [ ] Smallest working step
+    - [ ] Report progress to orchestrator
+  
+  Important:
+  - You do NOT rewrite the orchestrator Global TODO directly.
+  - You propose updates (rows + status) to the orchestrator; the orchestrator applies todo_write.
+  
+  Prefix local TODO items with your role when helpful (e.g., [Frontend], [Backend], [QA]).

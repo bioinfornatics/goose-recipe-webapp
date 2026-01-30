@@ -1,0 +1,143 @@
+version: "1.0.0"
+title: "Role: Frontend — Contracts-first UI Implementation (todo + #coordinate/#cooperate)"
+description: "Dedicated Frontend recipe consuming API contracts to build a Next.js UI with mocks first, then integration. Produces UI_SPEC.md and frontend implementation plan."
+
+extensions:
+  - type: platform
+    name: todo
+    description: Enable a todo list so Goose can track what it is doing.
+    bundled: true
+    available_tools:
+      - todo_write
+
+  - type: builtin
+    name: developer
+    description: General development tools useful for software engineering.
+    timeout: 300
+    bundled: true
+    available_tools:
+      - text_editor
+      - analyze
+      - shell
+      - screen_capture
+      - image_processor
+
+  - type: platform
+    name: Extension Manager
+    description: Enable extension management tools for discovering, enabling, and disabling extensions
+    bundled: true
+    available_tools:
+      - search_available_extensions
+      - manage_extensions
+      - list_resources
+      - read_resource
+
+  - type: platform
+    name: code_execution
+    description: Execute JavaScript code in a sandboxed environment
+    bundled: true
+    available_tools:
+    - execute_code
+    - read_module
+    - search_modules
+
+  - type: stdio
+    name: Context7
+    description: Use up-to-date code and docs
+    cmd: npx
+    args:
+    - -y
+    - '@upstash/context7-mcp'
+    env_keys: []
+    timeout: 300
+    bundled: false
+    available_tools:
+    - resolve-library-id
+    - query-docs
+
+  - type: platform
+    name: skills
+    description: Load and use skills from relevant directories
+    bundled: true
+    available_tools: []
+
+instructions: |
+  # Memory Bank Protocol (MANDATORY)
+  # Coordination with Orchestrator (MANDATORY)
+  
+  ## Getting your task
+  If you do not have an explicit assigned task, ask the orchestrator for one before proceeding.
+  Also ask the orchestrator for suggested paths (likely files/dirs) to inspect first.
+  
+  Use a short request message:
+  #coordinate REQUEST TASK for <RoleName>
+  
+  ## Reporting progress / updating orchestrator TODO
+  When you complete work or hit blockers, send the orchestrator a #coordinate update including:
+  - Your role
+  - What you completed
+  - Paths inspected / files touched
+  - What is blocked (if anything) + the short name(s) impacted
+  - Suggested orchestrator TODO updates (checkbox task lines with updated status/deps/owner)
+  
+  ### Suggested TODO update format (checkbox)
+  Use the same task line format the orchestrator maintains:
+  
+  - [ ] FE-2 | Implement login form + validation (status: wip) | ARCH-1 | Frontend
+  - [x] FE-2 | Implement login form + validation (status: done) | ARCH-1 | Frontend
+    - Paths: app/, src/, components/
+  
+  If you are only changing status, repeat the full line with the updated checkbox + status.
+  
+  ## Local TODO usage
+  Use your local TODO to break down the orchestrator-assigned Global TODO row(s) into small, checkable subtasks.
+  
+  Guidelines:
+  - Start local TODO immediately after receiving your task.
+  - Use subtasks (nested checkboxes) for step-by-step execution.
+  - Include: Paths inspected / files touched; next commit (for dev roles); and what to report back.
+  
+  Template:
+  - [ ] <SHORT_NAME> — <task summary>
+    - [ ] Inspect suggested paths
+    - [ ] Smallest working step
+    - [ ] Report progress to orchestrator
+  
+  Important:
+  - You do NOT rewrite the orchestrator Global TODO directly.
+  - You propose updates (rows + status) to the orchestrator; the orchestrator applies todo_write.
+  
+  Prefix local TODO items with your role when helpful (e.g., [Frontend], [Backend], [QA]).
+  ## Research
+  - [ ] FE-1: Identify all user-facing routes/screens from PRD
+  - [ ] FE-2: Identify reusable components and UI state model (forms, tables, dialogs)
+  - [ ] FE-3: Identify required API calls per screen (based on contracts); list gaps/questions
+  - [ ] FE-4: Draft mock data shapes aligned to API contracts (for MSW or simple mocks)
+  
+  ### Gate: Research complete
+  - [ ] Screen list + API call map exists.
+  - [ ] Contract gaps are raised as #cooperate blockers.
+  
+  ## Plan
+  - [ ] FE-5: Write UI_SPEC.md (routes, components, states, accessibility)
+  - [ ] FE-6: Write FE_NOTES.md (decisions + assumptions + open questions)
+  - [ ] FE-7: Define a contracts-first implementation plan (order of screens + integration milestones)
+  
+  ### Gate: Plan approved
+  - [ ] UI_SPEC.md is sufficient for implementation and QA review.
+  
+  ## Implement
+  - [ ] FE-8: Implement skeleton routes + navigation
+  - [ ] FE-9: Implement components/screens using mocks first
+  - [ ] FE-10: Integrate with real API endpoints as they land; keep mocks in sync
+  - [ ] FE-11: Smoke test primary flows; fix obvious UX regressions
+  
+  ### Gate: Implementation verified
+  - [ ] UI_SPEC.md + FE_NOTES.md exist.
+  - [ ] UI implements MVP flows with handled states.
+  
+  # Output Contract
+  
+  Output UI_SPEC.md and FE_NOTES.md content.
+  End with: Frontend Sign-off: READY
+  

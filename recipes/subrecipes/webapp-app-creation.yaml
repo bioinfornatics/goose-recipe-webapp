@@ -1,0 +1,273 @@
+version: "1.1.1"
+title: "Subrecipe: App — Repo Creation & Bootstrap (Polyglot)"
+description: |
+  Scope: Memory Bank deliverables only when requested
+  - If the user request is to create/maintain the Memory Bank, output is limited to docs/memory-bank/{brief,product,context,architecture,tech,map}.md (optional {board,tasks}.md).
+ 
+  Captures/normalizes product context and bootstraps a new application repository.
+  Supports TypeScript (npm/pnpm/bun), Rust (cargo), and Python (poetry/uv).
+  Initializes the Memory Bank (docs/memory-bank) via the Memory Banker subrecipe.
+parameters:
+  - key: app_name
+    input_type: string
+    requirement: required
+    description: "Application name (repo-safe preferred, e.g., kebab-case)"
+
+  - key: app_one_liner
+    input_type: string
+    requirement: required
+    description: "1-sentence description of what the app does"
+
+  - key: mvp_features
+    input_type: string
+    requirement: required
+    description: "Bullet list of MVP features"
+
+  - key: target_users
+    input_type: string
+    requirement: optional
+    default: "internal dev team, solo developer"
+    description: "Target users / audience"
+
+  - key: constraints
+    input_type: string
+    requirement: optional
+    default: |
+      Defaults (when language=typescript): pnpm, Next.js, Prisma, PostgreSQL, Jest, Cucumber.
+      Supported toolchains: npm, pnpm, bun, cargo, poetry, uv.
+      Security-in-depth (DevSecOps). Prefer boring, documented defaults.
+    description: "Constraints and guardrails (tech stack, policies, non-goals)"
+
+  - key: repo_root
+    input_type: string
+    requirement: optional
+    default: "."
+    description: "Filesystem path where the repo should be created/modified (relative or absolute)"
+
+  - key: bootstrap_strategy
+    input_type: select
+    requirement: optional
+    options:
+      - "boilerplate"
+      - "from_scratch"
+    default: "boilerplate"
+    description: "Whether to start from an existing boilerplate or generate a new project"
+
+  - key: boilerplate_source
+    input_type: string
+    requirement: optional
+    default: ""
+    description: |
+      Boilerplate source (when bootstrap_strategy=boilerplate).
+      Examples: a local path, or a git URL you can clone.
+
+  # Primary selection
+  - key: language
+    input_type: select
+    requirement: optional
+    options:
+      - "typescript"
+      - "rust"
+      - "python"
+    default: "typescript"
+    description: "Primary language/ecosystem for the repo"
+
+  # Backward-compatible name (expanded to include non-Node toolchains)
+  - key: package_manager
+    input_type: select
+    requirement: optional
+    options:
+      - "pnpm"
+      - "npm"
+      - "yarn"
+      - "bun"
+      - "cargo"
+      - "poetry"
+      - "uv"
+    default: "pnpm"
+    description: |
+      Selected toolchain. For TypeScript, choose npm/pnpm/yarn/bun.
+      For Rust, use cargo. For Python, use poetry or uv.
+
+  - key: project_kind
+    input_type: select
+    requirement: optional
+    options:
+      - "web_ui"
+      - "api_service"
+      - "cli"
+      - "library"
+    default: "api_service"
+    description: "High-level shape of the repo (used to pick sane scaffolding)"
+
+  # Database stays useful across languages
+  - key: database
+    input_type: select
+    requirement: optional
+    options:
+      - "postgres"
+      - "sqlite"
+    default: "postgres"
+    description: "Database target for local dev; postgres recommended for parity"
+  # TypeScript defaults (these become the effective defaults due to language=typescript)
+  - key: ts_framework
+    input_type: select
+    requirement: optional
+    options:
+      - "nextjs"
+      - "react"
+      - "vite"
+      - "none"
+    default: "nextjs"
+    description: "TypeScript project scaffold/framework (if language=typescript). Use react for frontend-only when backend is in python/rust."
+
+  - key: ts_data_layer
+    input_type: select
+    requirement: optional
+    options:
+      - "prisma"
+      - "none"
+    default: "prisma"
+    description: "TypeScript ORM/migrations choice (if language=typescript)"
+
+  - key: ts_test_runner
+    input_type: select
+    requirement: optional
+    options:
+      - "jest"
+      - "vitest"
+      - "none"
+    default: "jest"
+    description: "TypeScript unit test runner (if language=typescript)"
+
+  - key: ts_bdd
+    input_type: select
+    requirement: optional
+    options:
+      - "cucumber"
+      - "none"
+    default: "cucumber"
+    description: "TypeScript BDD tool (if language=typescript)"
+
+  # Rust defaults
+  - key: rust_template
+    input_type: select
+    requirement: optional
+    options:
+      - "axum"
+      - "actix_web"
+      - "none"
+    default: "axum"
+    description: "Rust scaffold/template (if language=rust)"
+
+  # Python defaults
+  - key: python_template
+    input_type: select
+    requirement: optional
+    options:
+      - "fastapi"
+      - "django"
+      - "flask"
+      - "none"
+    default: "fastapi"
+    description: "Python scaffold/template (if language=python)"
+
+activities:
+  - "message: **App Creation & Bootstrap (Polyglot)**"
+  - "Confirm/normalize app context (name/one-liner/MVP/constraints)"
+  - "Confirm language + toolchain + project_kind + template defaults"
+  - "Write APP_CONTEXT.md (canonical app inputs for downstream roles)"
+  - "Bootstrap repo (boilerplate clone/copy OR generate from scratch)"
+  - "Add baseline local dev environment (.env.example, DB option, run scripts)"
+  - "Add baseline quality gates (format/lint/test scripts appropriate to ecosystem)"
+  - "Write README.md (how to run) + STATUS.md (bootstrap notes)"
+  - "Initialize/Update Memory Bank (initialize/bootstrap)"
+
+sub_recipes:
+  - name: Memory Banker
+    path: ./webapp-memory_banker.yaml
+
+extensions:
+  - type: platform
+    name: todo
+    description: Enable a todo list so Goose can track what it is doing.
+    bundled: true
+    available_tools:
+      - todo_write
+
+  - type: builtin
+    name: developer
+    description: General development tools useful for software engineering.
+    timeout: 300
+    bundled: true
+    available_tools:
+      - analyze
+      - text_editor
+      - shell
+      - analyze
+
+  - type: platform
+    name: code_execution
+    description: Execute JavaScript code in a sandboxed environment
+    bundled: true
+    available_tools:
+    - execute_code
+    - read_module
+    - search_modules
+
+instructions: |
+  # Role
+  
+  You are an autonomous **App Creator / Bootstrapper**.
+  You are responsible for turning a blank folder (or a chosen boilerplate) into a runnable baseline repo.
+  
+  # Goal
+  
+  Create a project starting point for **{{ app_name }}** ({{ app_one_liner }}) that downstream roles can build on.
+  
+  # Memory Bank Protocol (MANDATORY)
+  # Coordination with Orchestrator (MANDATORY)
+  
+  ## Getting your task
+  If you do not have an explicit assigned task, ask the orchestrator for one before proceeding.
+  Also ask the orchestrator for suggested paths (likely files/dirs) to inspect first.
+  
+  Use a short request message:
+  #coordinate REQUEST TASK for <RoleName>
+  
+  ## Reporting progress / updating orchestrator TODO
+  When you complete work or hit blockers, send the orchestrator a #coordinate update including:
+  - Your role
+  - What you completed
+  - Paths inspected / files touched
+  - What is blocked (if anything) + the short name(s) impacted
+  - Suggested orchestrator TODO updates (checkbox task lines with updated status/deps/owner)
+  
+  ### Suggested TODO update format (checkbox)
+  Use the same task line format the orchestrator maintains:
+  
+  - [ ] FE-2 | Implement login form + validation (status: wip) | ARCH-1 | Frontend
+  - [x] FE-2 | Implement login form + validation (status: done) | ARCH-1 | Frontend
+    - Paths: app/, src/, components/
+  
+  If you are only changing status, repeat the full line with the updated checkbox + status.
+  
+  ## Local TODO usage
+  Use your local TODO to break down the orchestrator-assigned Global TODO row(s) into small, checkable subtasks.
+  
+  Guidelines:
+  - Start local TODO immediately after receiving your task.
+  - Use subtasks (nested checkboxes) for step-by-step execution.
+  - Include: Paths inspected / files touched; next commit (for dev roles); and what to report back.
+  
+  Template:
+  - [ ] <SHORT_NAME> — <task summary>
+    - [ ] Inspect suggested paths
+    - [ ] Smallest working step
+    - [ ] Report progress to orchestrator
+  
+  Important:
+  - You do NOT rewrite the orchestrator Global TODO directly.
+  - You propose updates (rows + status) to the orchestrator; the orchestrator applies todo_write.
+  
+  Prefix local TODO items with your role when helpful (e.g., [Frontend], [Backend], [QA]).
