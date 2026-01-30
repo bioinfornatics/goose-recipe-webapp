@@ -1,6 +1,6 @@
 # Context
 
-Last updated: 2026-01-30 15:06:00
+Last updated: 2026-01-30 15:11:00
 
 ## Current focus (plan)
 Plan README publication and acceptance criteria while keeping the Memory Bank as the retrieval-first index.
@@ -31,7 +31,10 @@ Plan README publication and acceptance criteria while keeping the Memory Bank as
     - root README exists and matches approved draft
     - Memory Bank map points to the published README
 
-## Remaining decisions / follow-ups
-- Approve whether to promote the README draft into repo-root `README.md` now or keep iterating on the draft.
-- Decide whether to add `docs/memory-bank/tasks.md`/`board.md` as the lightweight gate tracker (allowed by orchestrator, but not created in this slice).
-- (Separate slice) Fix YAML indentation issues noted in `docs/memory-bank/architecture.md` for strict parsers (QA + Cloud Engineer subrecipes).
+## Next steps
+1) Fix strict YAML parsing issues (indentation only) in:
+   - `recipes/subrecipes/webapp-role-cloud_engineer.yaml`
+   - `recipes/subrecipes/webapp-role-qa.yaml`
+   Then run the YAML verification commands in `docs/memory-bank/tech.md`.
+2) Decide whether to promote the README draft into repo-root `README.md` now or keep iterating on the draft.
+3) Decide whether to add `docs/memory-bank/tasks.md`/`board.md` as a lightweight gate tracker (allowed by orchestrator, but not part of this slice).
