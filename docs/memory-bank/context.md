@@ -1,16 +1,15 @@
 # Context
 
-## Now
+Last updated: 2026-01-30T14:23:40+01:00
 
-- Preflight artifacts exist (APP_CONTEXT.md + Memory Bank core files).
-- Next step is Research: read recipe YAMLs and ground architecture and map content in facts.
+2026-01-30T14:23:40+01:00
 
-## Blockers
+## Purpose
+This repository defines a webapp-factory workflow as Goose recipes. The orchestrator recipe (`recipes/webapp-factory-orchestrator.yaml`) coordinates specialized subagent recipes under `recipes/subrecipes/`.
 
-- None.
+## In-scope
+- Editing/adding recipe YAMLs (orchestrator + subagents)
+- Keeping this Memory Bank aligned with the recipes
 
-## Next
-
-- Research: summarize recipes/webapp-factory-orchestrator.yaml and each recipes/subrecipes/*.yaml.
-- Plan: define README content and indexing strategy.
-- Implement: apply updates and validate links.
+## Out-of-scope
+- Implementing the generated web application itself (the factory produces it elsewhere)

@@ -1,21 +1,15 @@
-# Map (Index)
+# Memory Bank Map
 
-## Primary entry points
+Last updated: 2026-01-30T14:23:40+01:00
 
-- Orchestrator recipe: recipes/webapp-factory-orchestrator.yaml
-- Subagent subrecipes: recipes/subrecipes/*.yaml
+2026-01-30T14:23:40+01:00
 
-## Memory Bank (single source of truth)
+## Authoritative recipes
+- Orchestrator: `recipes/webapp-factory-orchestrator.yaml`
+- Subagents: `recipes/subrecipes/webapp-*.yaml`
 
-- Brief: docs/memory-bank/brief.md
-- Product: docs/memory-bank/product.md
-- Context (replace, don’t append): docs/memory-bank/context.md
-- Architecture: docs/memory-bank/architecture.md
-- Tech: docs/memory-bank/tech.md
-
-## Archive (long-form)
-
-- Session recipes (snapshot): docs/memory-archive/goose-session-recipes.html
-- Recipe reference (snapshot): docs/memory-archive/goose-recipe-reference.html
-- Subagents (snapshot): docs/memory-archive/goose-subagents.html
-- README draft (because repo-root README.md is outside current allowed deliverables): docs/memory-archive/README.draft.md
+## Derived docs (this folder)
+- `docs/memory-bank/context.md`
+- `docs/memory-bank/architecture.md`
+- `docs/memory-bank/map.md`
+- `docs/memory-bank/tech.md`

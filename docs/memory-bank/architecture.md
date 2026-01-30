@@ -1,12 +1,20 @@
-# Architecture
+# Architecture (recipe-driven)
+Last updated: 2026-01-30T14:23:40+01:00
 
-## Repo layout
-
-- recipes/: Goose recipe YAMLs (orchestrator + subrecipes)
-- docs/memory-bank/: concise canonical docs + index (single source of truth)
-- docs/memory-archive/: upstream docs snapshots + long-form notes
-
-## Execution model (to be grounded in Research)
-
-- Orchestrator recipe delegates work to role subagent recipes.
-- Work follows RPI phases with explicit gates and WIP limits.
+2026-01-30T14:23:40+01:00
+## Orchestrator
+- File: `MISSING`
+- Name (YAML): **webapp-factory-orchestrator**
+## Orchestrator responsibilities (verbatim excerpts)
+- (No bullet/imperative instruction lines detected by heuristic extraction.)
+## Phase / gate model (as written)
+### Phases
+- (No phase markers detected by heuristic extraction.)
+### Gates
+- (No gate markers detected by heuristic extraction.)
+## Subagents (subrecipes)
+Subagent recipes: `recipes/subrecipes/webapp-*.yaml`
+- (No subagent recipes found matching webapp-*.yaml)
+## Sources of truth
+- `recipes/webapp-factory-orchestrator.yaml`
+- `recipes/subrecipes/webapp-*.yaml`
