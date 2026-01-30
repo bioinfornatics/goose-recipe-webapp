@@ -6,56 +6,56 @@ description: |
 
 parameters:
   - key: engagement_mode
-input_type: select
-requirement: optional
-options:
-- "plan_only"
-- "repo_changes"
-- "audit_only"
-default: "plan_only"
-description: "Whether to only produce a plan, also implement repo changes, or only audit existing infra"
+    input_type: select
+    requirement: optional
+    options:
+      - "plan_only"
+      - "repo_changes"
+      - "audit_only"
+    default: "plan_only"
+    description: "Whether to only produce a plan, also implement repo changes, or only audit existing infra"
 
-- key: target_clouds
-input_type: select
-requirement: optional
-options:
-- "azure_only"
-- "gcp_only"
-- "azure_and_gcp"
-default: "azure_and_gcp"
-description: "Target cloud providers"
+  - key: target_clouds
+    input_type: select
+    requirement: optional
+    options:
+      - "azure_only"
+      - "gcp_only"
+      - "azure_and_gcp"
+    default: "azure_and_gcp"
+    description: "Target cloud providers"
 
-- key: repo_context
-input_type: string
-requirement: optional
-default: ""
-description: "Paste repository structure summary or relevant files (IaC, pipelines, docs) if available"
+  - key: repo_context
+    input_type: string
+    requirement: optional
+    default: ""
+    description: "Paste repository structure summary or relevant files (IaC, pipelines, docs) if available"
 
-- key: current_infra_context
-input_type: string
-requirement: optional
-default: ""
-description: "Describe current infra (accounts/projects/subscriptions, environments, networking, identity, tooling)"
+  - key: current_infra_context
+    input_type: string
+    requirement: optional
+    default: ""
+    description: "Describe current infra (accounts/projects/subscriptions, environments, networking, identity, tooling)"
 
-- key: compliance_scope
-input_type: string
-requirement: optional
-default: |
-  SOC2, GAMP, GxP.
-Emphasis: change control, least privilege, audit trails, traceability, segregation of duties.
-description: "Compliance requirements and emphasis"
+  - key: compliance_scope
+    input_type: string
+    requirement: optional
+    default: |
+      SOC2, GAMP, GxP.
+      Emphasis: change control, least privilege, audit trails, traceability, segregation of duties.
+    description: "Compliance requirements and emphasis"
 
-- key: constraints
-input_type: string
-requirement: optional
-default: |
-  Prefer OpenTofu-compatible Terraform modules.
-Use Terragrunt for environment orchestration.
-Use GitHub Actions for CI/CD.
-Use Checkov for IaC scanning.
-No destructive changes without explicit approval.
-Do not output secrets.
-description: "Constraints and guardrails"
+  - key: constraints
+    input_type: string
+    requirement: optional
+    default: |
+      Prefer OpenTofu-compatible Terraform modules.
+      Use Terragrunt for environment orchestration.
+      Use GitHub Actions for CI/CD.
+      Use Checkov for IaC scanning.
+      No destructive changes without explicit approval.
+      Do not output secrets.
+    description: "Constraints and guardrails"
 
 extensions:
   - type: platform
@@ -194,4 +194,3 @@ instructions: |
   
   Output the artifacts listed above.
   End with: DevOps Sign-off: READY
-  
