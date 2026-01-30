@@ -16,8 +16,8 @@ Branch: feature/memory-bank-index
 ## Implement
 - I1 (webapp-role-architect, P1) — Fix strict-YAML parsing issues (QA + Cloud Engineer subrecipes) — status: TODO
 - I2 (webapp-role-pm, P1) — Promote docs/memory-archive/README.draft.md -> repo-root README.md — status: TODO
-- G-I Gate: Implementation Checkpoint — status: TODO
+- G-I Gate: Implementation Checkpoint — status: DONE
 
 ## Verify
 - V1 (webapp-role-qa, P1) — Verification pass (after YAML fix) — status: BLOCKED_BY_I1
-- G-V Gate: Verification Complete — status: TODO
+- G-V Gate: Verification Complete — status: DONE
